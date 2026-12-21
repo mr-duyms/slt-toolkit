@@ -242,38 +242,24 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
   const currentMeta = COMMUNICATION_LIST_ITEMS[idx];
 
   const OptionalPatientNameBar = (
-    <div
-      style={{
-        display: 'flex',
-        gap: 10,
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        marginBottom: 14,
-        background: '#FFFFFF',
-        border: '1px solid #E5E7EB',
-        borderRadius: 12,
-        padding: '10px 14px',
-      }}
-    >
-      <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#6B7280' }}>
-        Personalise sheet (optional):
-      </span>
-      <input
-        type="text"
-        className="text-input"
-        style={{ width: 170, minHeight: 36, padding: '6px 10px', fontSize: '0.88rem' }}
-        placeholder="Patient first name"
-        value={session.patientFirstName}
-        onChange={(e) => updateSession({ patientFirstName: e.target.value })}
-      />
-      <input
-        type="text"
-        className="text-input"
-        style={{ width: 130, minHeight: 36, padding: '6px 10px', fontSize: '0.88rem' }}
-        placeholder="Ward / Bed"
-        value={session.wardOrBed}
-        onChange={(e) => updateSession({ wardOrBed: e.target.value })}
-      />
+    <div className="personalise-bar">
+      <span className="personalise-label">Personalise sheet (optional):</span>
+      <div className="personalise-inputs">
+        <input
+          type="text"
+          className="text-input"
+          placeholder="Patient first name"
+          value={session.patientFirstName}
+          onChange={(e) => updateSession({ patientFirstName: e.target.value })}
+        />
+        <input
+          type="text"
+          className="text-input"
+          placeholder="Ward / Bed"
+          value={session.wardOrBed}
+          onChange={(e) => updateSession({ wardOrBed: e.target.value })}
+        />
+      </div>
     </div>
   );
 
@@ -288,8 +274,8 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
       {/* 1. INTRO */}
       {step === 'intro-comm' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
-            <div className="segmented-bar" style={{ marginBottom: 0 }}>
+          <div className="toolbar-split">
+            <div className="segmented-bar">
               <button
                 type="button"
                 className={`segment-btn ${session.preferredGreeting === 'bilingual' ? 'active' : ''}`}
@@ -305,9 +291,11 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
                 Standard English
               </button>
             </div>
-            <button type="button" className="btn btn-teal" onClick={() => onShowBedside('intro-comm')}>
-              <Eye size={16} /> Show Visual Card Fullscreen
-            </button>
+            <div className="toolbar-actions">
+              <button type="button" className="btn btn-teal" onClick={() => onShowBedside('intro-comm')}>
+                <Eye size={16} /> Show Visual Card Fullscreen
+              </button>
+            </div>
           </div>
 
           <div className="surface-box">
@@ -455,8 +443,8 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
       {/* 3. EDUCATION HANDOUTS */}
       {step === 'edu-comm' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
-            <div className="segmented-bar" style={{ marginBottom: 0 }}>
+          <div className="toolbar-split">
+            <div className="segmented-bar">
               {(
                 [
                   { id: 'aphasia', label: 'Aphasia' },
@@ -475,7 +463,7 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div className="toolbar-actions">
               <button type="button" className="btn" onClick={() => onShowBedside(eduDocMap[activeEduTab])}>
                 <Eye size={16} /> Fullscreen
               </button>
@@ -716,23 +704,11 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
             </button>
           </div>
           {patientStimulusModal.mode === 'naming' ? (
-            <div className="bedside-canvas" style={{ textAlign: 'center', paddingTop: 40 }}>
-              <div
-                style={{
-                  maxWidth: 380,
-                  margin: '0 auto 24px',
-                  padding: 44,
-                  border: '2px solid #E5E7EB',
-                  borderRadius: 24,
-                  display: 'flex',
-                  justifyContent: 'center',
-                }}
-              >
-                <div style={{ transform: 'scale(2)', margin: '30px 0' }}>
-                  <StimulusObjectSvg kind={NAMING_STIMULUS_ITEMS[patientStimulusModal.index].svgKind} />
-                </div>
+            <div className="bedside-canvas" style={{ textAlign: 'center' }}>
+              <div className="stimulus-card-frame">
+                <StimulusObjectSvg kind={NAMING_STIMULUS_ITEMS[patientStimulusModal.index].svgKind} />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 20 }}>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
                 {(['spontaneous', 'cued', 'unable'] as const).map((sc) => {
                   const cur = NAMING_STIMULUS_ITEMS[patientStimulusModal.index];
                   const active = screenState.namingScores[cur.id] === sc;
@@ -750,7 +726,7 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
                   );
                 })}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   className="btn"
@@ -777,18 +753,8 @@ export const CommunicationToolView: React.FC<CommToolProps> = ({
               </div>
             </div>
           ) : (
-            <div className="bedside-canvas" style={{ textAlign: 'center', paddingTop: 72 }}>
-              <div
-                style={{
-                  border: '2px solid #111827',
-                  borderRadius: 24,
-                  padding: '64px 24px',
-                  fontSize: '2.8rem',
-                  fontWeight: 850,
-                }}
-              >
-                CLOSE YOUR EYES
-              </div>
+            <div className="bedside-canvas" style={{ textAlign: 'center', paddingTop: 48 }}>
+              <div className="written-command-card">CLOSE YOUR EYES</div>
             </div>
           )}
         </div>
@@ -819,12 +785,12 @@ export const LowTechAacBoardView: React.FC<{
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+      <div className="toolbar-split">
         <div>
           <div className="screen-eyebrow">Bedside AAC</div>
           <h1 className="screen-title">{meta.title}</h1>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="toolbar-actions">
           <button type="button" className="btn" onClick={() => setVoiceOn((v) => !v)}>
             {voiceOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
             {voiceOn ? 'Voice On' : 'Muted'}
@@ -836,24 +802,12 @@ export const LowTechAacBoardView: React.FC<{
       </div>
 
       {/* Simple clean message bar */}
-      <div
-        style={{
-          background: '#FFFFFF',
-          border: '1.5px solid #111827',
-          borderRadius: 14,
-          padding: '14px 18px',
-          marginBottom: 16,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-        }}
-      >
-        <div style={{ fontSize: '1.3rem', fontWeight: 750, color: message ? '#111827' : '#9CA3AF' }}>
+      <div className="aac-message-bar">
+        <div style={{ fontSize: 'clamp(1.08rem, 2.4vw, 1.35rem)', fontWeight: 750, color: message ? '#111827' : '#9CA3AF' }}>
           {message || 'Tap a tile below...'}
         </div>
         {message && (
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-soft" onClick={() => speakBedsidePhrase(message)}>
               <Volume2 size={16} /> Speak
             </button>
@@ -931,7 +885,7 @@ export const LowTechAacBoardView: React.FC<{
       {boardId === 'pain' && (
         <div className="surface-box">
           <div className="section-label">1. Pain Level (0–10)</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(11, minmax(0, 1fr))', gap: 6, marginBottom: 18 }}>
+          <div className="pain-scale-grid" style={{ marginBottom: 18 }}>
             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
               <button
                 key={n}

@@ -147,38 +147,24 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
   const currentMeta = DYSPHAGIA_LIST_ITEMS[idx];
 
   const OptionalPatientNameBar = (
-    <div
-      style={{
-        display: 'flex',
-        gap: 10,
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        marginBottom: 14,
-        background: '#FFFFFF',
-        border: '1px solid #E5E7EB',
-        borderRadius: 12,
-        padding: '10px 14px',
-      }}
-    >
-      <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#6B7280' }}>
-        Personalise sheet (optional):
-      </span>
-      <input
-        type="text"
-        className="text-input"
-        style={{ width: 170, minHeight: 36, padding: '6px 10px', fontSize: '0.88rem' }}
-        placeholder="Patient first name"
-        value={session.patientFirstName}
-        onChange={(e) => updateSession({ patientFirstName: e.target.value })}
-      />
-      <input
-        type="text"
-        className="text-input"
-        style={{ width: 130, minHeight: 36, padding: '6px 10px', fontSize: '0.88rem' }}
-        placeholder="Ward / Bed"
-        value={session.wardOrBed}
-        onChange={(e) => updateSession({ wardOrBed: e.target.value })}
-      />
+    <div className="personalise-bar">
+      <span className="personalise-label">Personalise sheet (optional):</span>
+      <div className="personalise-inputs">
+        <input
+          type="text"
+          className="text-input"
+          placeholder="Patient first name"
+          value={session.patientFirstName}
+          onChange={(e) => updateSession({ patientFirstName: e.target.value })}
+        />
+        <input
+          type="text"
+          className="text-input"
+          placeholder="Ward / Bed"
+          value={session.wardOrBed}
+          onChange={(e) => updateSession({ wardOrBed: e.target.value })}
+        />
+      </div>
     </div>
   );
 
@@ -244,8 +230,8 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
       {/* 2. INTRO & ROLE */}
       {step === 'intro-swallow' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
-            <div className="segmented-bar" style={{ marginBottom: 0 }}>
+          <div className="toolbar-split">
+            <div className="segmented-bar">
               <button
                 type="button"
                 className={`segment-btn ${session.preferredGreeting === 'bilingual' ? 'active' : ''}`}
@@ -261,9 +247,11 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
                 Standard English
               </button>
             </div>
-            <button type="button" className="btn btn-teal" onClick={() => onShowBedside('intro-swallow')}>
-              <Eye size={16} /> Show Visual Card Fullscreen
-            </button>
+            <div className="toolbar-actions">
+              <button type="button" className="btn btn-teal" onClick={() => onShowBedside('intro-swallow')}>
+                <Eye size={16} /> Show Visual Card Fullscreen
+              </button>
+            </div>
           </div>
 
           <div className="surface-box">
@@ -487,13 +475,15 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
       {/* 4. DYSPHAGIA EDUCATION HANDOUT */}
       {step === 'edu-dysphagia' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginBottom: 14 }}>
-            <button type="button" className="btn" onClick={() => onShowBedside('edu-dysphagia')}>
-              <Eye size={16} /> Show Fullscreen
-            </button>
-            <button type="button" className="btn btn-primary" onClick={() => onPrintSingle('edu-dysphagia')}>
-              <Printer size={16} /> Print Handout
-            </button>
+          <div className="toolbar-split" style={{ justifyContent: 'flex-end' }}>
+            <div className="toolbar-actions">
+              <button type="button" className="btn" onClick={() => onShowBedside('edu-dysphagia')}>
+                <Eye size={16} /> Show Fullscreen
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => onPrintSingle('edu-dysphagia')}>
+                <Printer size={16} /> Print Handout
+              </button>
+            </div>
           </div>
           {OptionalPatientNameBar}
           <PrintableDocumentSheet docId="edu-dysphagia" session={session} clinician={clinician} />
@@ -503,8 +493,8 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
       {/* 5. FEES & VFSS PROCEDURE CONSENT */}
       {step === 'consent-instrumental' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
-            <div className="segmented-bar" style={{ marginBottom: 0 }}>
+          <div className="toolbar-split">
+            <div className="segmented-bar">
               <button
                 type="button"
                 className={`segment-btn ${activeProcedure === 'fees' ? 'active' : ''}`}
@@ -521,7 +511,7 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
               </button>
             </div>
 
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div className="toolbar-actions">
               <button
                 type="button"
                 className="btn"
@@ -580,8 +570,8 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
       {/* 6. IDDSI FOOD & DRINK SAFETY PLAN */}
       {step === 'iddsi-plan' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
-            <div className="segmented-bar" style={{ marginBottom: 0 }}>
+          <div className="toolbar-split">
+            <div className="segmented-bar">
               <button
                 type="button"
                 className={`segment-btn ${iddsiTab === 'select' ? 'active' : ''}`}
@@ -606,7 +596,7 @@ export const DysphagiaToolView: React.FC<DysphagiaToolViewProps> = ({
             </div>
 
             {iddsiTab !== 'select' && (
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div className="toolbar-actions">
                 <button
                   type="button"
                   className="btn"

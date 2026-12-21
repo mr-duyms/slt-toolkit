@@ -391,33 +391,20 @@ export const PrintableDocumentSheet: React.FC<PrintableDocProps> = ({
     const food = FOOD_IDDSI_LEVELS[session.recommendedFood];
 
     return (
-      <div className="handout-preview-sheet" style={{ border: '4px solid #1E293B' }}>
-        <div
-          style={{
-            background: '#1E293B',
-            color: '#FFFFFF',
-            padding: '14px 20px',
-            borderRadius: 8,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: 18,
-          }}
-        >
-          <div>
-            <div style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6BBAEF', fontWeight: 800 }}>
-              Bedside Swallowing &amp; Mealtime Safety Plan
-            </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 900 }}>
-              {session.patientFirstName.trim() || 'Patient'} {session.wardOrBed.trim() ? `• ${session.wardOrBed.trim()}` : ''}
-            </div>
+    <div className="handout-preview-sheet" style={{ border: '3px solid #1E293B' }}>
+      <div className="bed-sign-banner">
+        <div>
+          <div style={{ fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6BBAEF', fontWeight: 800 }}>
+            Bedside Swallowing &amp; Mealtime Safety Plan
           </div>
-          <div style={{ textAlign: 'right', fontSize: '0.9rem' }}>
-            Speech-Language Therapy
-            <br />
-            {new Date().toLocaleDateString('en-NZ')}
+          <div style={{ fontSize: 'clamp(1.25rem, 3vw, 1.75rem)', fontWeight: 900 }}>
+            {session.patientFirstName.trim() || 'Patient'} {session.wardOrBed.trim() ? `• ${session.wardOrBed.trim()}` : ''}
           </div>
         </div>
+        <div style={{ fontSize: '0.88rem' }}>
+          Speech-Language Therapy • {new Date().toLocaleDateString('en-NZ')}
+        </div>
+      </div>
 
         <div className="grid-2" style={{ marginBottom: 18 }}>
           <div
@@ -690,7 +677,7 @@ export const PrintableDocumentSheet: React.FC<PrintableDocProps> = ({
           subtitle="Point to what you need • Staff & Whānau: confirm out loud after each point"
           session={session}
         />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+        <div className="grid-3">
           {BEDSIDE_NEEDS_TILES.map((tile) => (
             <div
               key={tile.id}
@@ -701,12 +688,12 @@ export const PrintableDocumentSheet: React.FC<PrintableDocProps> = ({
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontWeight: 800, fontSize: '1.08rem', color: '#0F172A' }}>{tile.label}</div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0F172A' }}>{tile.label}</div>
               <div style={{ fontSize: '0.82rem', color: '#00738A', fontWeight: 700, marginTop: 3 }}>{tile.teReo}</div>
             </div>
           ))}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginTop: 12 }}>
+        <div className="grid-4" style={{ marginTop: 12 }}>
           <div style={{ background: '#ECFDF5', border: '2.5px solid #0D7A58', borderRadius: 10, padding: 10, textAlign: 'center', fontWeight: 900, fontSize: '1.2rem', color: '#065F46' }}>
             ✓ YES (Āe)
           </div>
@@ -748,17 +735,17 @@ export const PrintableDocumentSheet: React.FC<PrintableDocProps> = ({
         />
         <div className="handout-section">
           <h3>1. How Strong Is the Pain Right Now? (0 = No Pain, 10 = Worst Pain)</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(11, 1fr)', gap: 6, marginTop: 8 }}>
+          <div className="pain-scale-grid" style={{ marginTop: 8 }}>
             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
               <div
                 key={n}
                 style={{
                   border: '2px solid #0F172A',
                   borderRadius: 8,
-                  padding: '12px 4px',
+                  padding: '10px 4px',
                   textAlign: 'center',
                   fontWeight: 900,
-                  fontSize: '1.25rem',
+                  fontSize: '1.15rem',
                   background: n <= 2 ? '#ECFDF5' : n <= 6 ? '#FFFBEB' : '#FEF2F2',
                 }}
               >
@@ -769,9 +756,9 @@ export const PrintableDocumentSheet: React.FC<PrintableDocProps> = ({
         </div>
         <div className="handout-section">
           <h3>2. Point to Where It Hurts or Feels Uncomfortable</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+          <div className="grid-2">
             {zones.map((z) => (
-              <div key={z} style={{ border: '2px solid #1E293B', borderRadius: 10, padding: '12px 14px', fontWeight: 800, fontSize: '1.05rem' }}>
+              <div key={z} style={{ border: '2px solid #1E293B', borderRadius: 10, padding: '12px 14px', fontWeight: 800, fontSize: '1.02rem' }}>
                 {z}
               </div>
             ))}
@@ -779,7 +766,7 @@ export const PrintableDocumentSheet: React.FC<PrintableDocProps> = ({
         </div>
         <div className="handout-section">
           <h3>3. What Kind of Feeling Is It?</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+          <div className="grid-4">
             {['Sharp / Stabbing', 'Dull Ache', 'Burning / Sting', 'Tight / Pressure', 'Itchy', 'Pins & Needles', 'Nausea / Sick', 'Better Now'].map((d) => (
               <div key={d} style={{ border: '1.5px solid #475569', borderRadius: 8, padding: 10, textAlign: 'center', fontWeight: 700 }}>
                 {d}
@@ -803,38 +790,38 @@ export const PrintableDocumentSheet: React.FC<PrintableDocProps> = ({
           subtitle="Tip for slurred speech: Point to the FIRST letter of each word as you say it!"
           session={session}
         />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 8, marginBottom: 12 }}>
+        <div className="alphabet-grid" style={{ marginBottom: 12 }}>
           {letters.map((ch) => (
             <div
               key={ch}
               style={{
-                border: '2.5px solid #1E293B',
+                border: '2px solid #1E293B',
                 borderRadius: 10,
-                padding: '12px 0',
+                padding: '11px 0',
                 textAlign: 'center',
                 fontWeight: 900,
-                fontSize: '1.5rem',
+                fontSize: '1.35rem',
                 color: '#1E293B',
               }}
             >
               {ch}
             </div>
           ))}
-          <div style={{ border: '2.5px solid #0D7A58', background: '#ECFDF5', borderRadius: 10, padding: '12px 4px', textAlign: 'center', fontWeight: 800, fontSize: '0.95rem' }}>
-            SPACE / NEW WORD
+          <div style={{ border: '2px solid #0D7A58', background: '#ECFDF5', borderRadius: 10, padding: '11px 4px', textAlign: 'center', fontWeight: 800, fontSize: '0.88rem', gridColumn: 'span 2' }}>
+            SPACE
           </div>
-          <div style={{ border: '2.5px solid #DC2626', background: '#FEF2F2', borderRadius: 10, padding: '12px 4px', textAlign: 'center', fontWeight: 800, fontSize: '0.95rem' }}>
+          <div style={{ border: '2px solid #DC2626', background: '#FEF2F2', borderRadius: 10, padding: '11px 4px', textAlign: 'center', fontWeight: 800, fontSize: '0.88rem', gridColumn: 'span 2' }}>
             START OVER
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 6, marginBottom: 12 }}>
+        <div className="digits-grid" style={{ marginBottom: 12 }}>
           {numbers.map((n) => (
-            <div key={n} style={{ border: '2px solid #475569', borderRadius: 8, padding: '8px 0', textAlign: 'center', fontWeight: 800, fontSize: '1.15rem' }}>
+            <div key={n} style={{ border: '2px solid #475569', borderRadius: 8, padding: '8px 0', textAlign: 'center', fontWeight: 800, fontSize: '1.1rem' }}>
               {n}
             </div>
           ))}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+        <div className="grid-4">
           {['Topic: My Body / Pain', 'Topic: My Whānau', 'Topic: Going Home', 'Topic: Medical Question'].map((t) => (
             <div key={t} style={{ background: '#EEF2FA', border: '1.5px solid #1E293B', borderRadius: 8, padding: 8, textAlign: 'center', fontWeight: 700, fontSize: '0.9rem' }}>
               {t}

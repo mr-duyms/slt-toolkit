@@ -85,18 +85,13 @@ export const ReferenceGuideDetailView: React.FC<{ topic: ReferenceTopicId }> = (
       {topic === 'iddsi-testing' && (
         <div>
           <div
-            className="surface-box"
+            className="surface-box timer-card"
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: 16,
               borderColor: timerTenths === 0 ? '#10B981' : '#E5E7EB',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <Timer size={28} color="#0F766E" />
+              <Timer size={28} color="#0F766E" style={{ flexShrink: 0 }} />
               <div>
                 <div style={{ fontWeight: 700 }}>10 mL Syringe Flow Stopwatch</div>
                 <div style={{ fontSize: '0.85rem', color: '#6B7280' }}>
@@ -105,7 +100,7 @@ export const ReferenceGuideDetailView: React.FC<{ topic: ReferenceTopicId }> = (
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="timer-controls">
               <div
                 style={{
                   fontFamily: 'ui-monospace, monospace',
@@ -289,28 +284,26 @@ export const ReferenceGuideDetailView: React.FC<{ topic: ReferenceTopicId }> = (
         <div>
           <div className="surface-box">
             <div className="section-label">Acute Aphasia Profiles</div>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.87rem' }}>
-                <thead>
-                  <tr style={{ borderBottom: '2px solid #E5E7EB', textAlign: 'left' }}>
-                    <th style={{ padding: '10px 8px' }}>Profile</th>
-                    <th style={{ padding: '10px 8px' }}>Fluency</th>
-                    <th style={{ padding: '10px 8px' }}>Comprehension</th>
-                    <th style={{ padding: '10px 8px' }}>Repetition</th>
+            <table className="responsive-table">
+              <thead>
+                <tr>
+                  <th>Profile</th>
+                  <th>Fluency</th>
+                  <th>Comprehension</th>
+                  <th>Repetition</th>
+                </tr>
+              </thead>
+              <tbody>
+                {APHASIA_DIFFERENTIAL_MATRIX.map((r) => (
+                  <tr key={r.type}>
+                    <td style={{ fontWeight: 700 }}>{r.type}</td>
+                    <td data-label="Fluency">{r.fluency}</td>
+                    <td data-label="Comprehension">{r.comprehension}</td>
+                    <td data-label="Repetition">{r.repetition}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {APHASIA_DIFFERENTIAL_MATRIX.map((r) => (
-                    <tr key={r.type} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '10px 8px', fontWeight: 700 }}>{r.type}</td>
-                      <td style={{ padding: '10px 8px' }}>{r.fluency}</td>
-                      <td style={{ padding: '10px 8px' }}>{r.comprehension}</td>
-                      <td style={{ padding: '10px 8px' }}>{r.repetition}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           <div className="surface-box">
