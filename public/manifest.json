@@ -1,0 +1,17 @@
+{
+  "name": "SLT Clinical Toolkit — Aotearoa Acute Hospital",
+  "short_name": "SLT Toolkit",
+  "description": "Bedside dysphagia, IDDSI, procedure consent, communication screening, low-tech AAC, and quick clinical reference guides for acute hospital Speech-Language Therapists in Aotearoa New Zealand.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F7FA",
+  "theme_color": "#001C5A",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
